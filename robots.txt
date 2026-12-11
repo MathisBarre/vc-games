@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vc-games.vercel.app/sitemap.xml
