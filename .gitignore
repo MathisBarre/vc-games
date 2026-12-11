@@ -1,5 +1,5 @@
 .DS_Store
 maquette.png
-node_modules/
+node_modules
 .vercel
 captures/*.jpg

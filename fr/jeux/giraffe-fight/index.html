@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/#game","name":"Giraffe Fight","url":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/","sameAs":"https://x282665.com/games/giraffe-fight/","description":"Des girafes se battent à grands coups de cou.","genre":["Combat","Arcade"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["ja"],"image":"https://vc-games.vercel.app/captures/giraffe-fight.webp","author":{"@type":"Person","name":"@x282665","url":"https://x.com/x282665"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VC Games","item":"https://vc-games.vercel.app/fr/"},{"@type":"ListItem","position":2,"name":"Giraffe Fight","item":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/#game","name":"Giraffe Fight","url":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/","sameAs":"https://x282665.com/games/giraffe-fight/","description":"Des girafes se battent à grands coups de cou.","genre":["Combat","Arcade"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["ja"],"image":"https://vc-games.vercel.app/captures/giraffe-fight.webp","author":{"@type":"Person","name":"@x282665","url":"https://x.com/x282665"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"trailer":{"@type":"VideoObject","name":"Vidéo de gameplay de Giraffe Fight","description":"Des girafes se battent à grands coups de cou.","contentUrl":"https://vc-games.vercel.app/videos/giraffe-fight.mp4","thumbnailUrl":"https://vc-games.vercel.app/captures/giraffe-fight.webp","uploadDate":"2026-12-11"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VC Games","item":"https://vc-games.vercel.app/fr/"},{"@type":"ListItem","position":2,"name":"Giraffe Fight","item":"https://vc-games.vercel.app/fr/jeux/giraffe-fight/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Jeux</a>
@@ -53,7 +53,10 @@
 <main id="main" class="wrap game">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">Tous les jeux</a><span aria-hidden="true">/</span><span aria-current="page">Giraffe Fight</span></nav>
   <article class="game-main">
-    <div class="game-media"><img src="/captures/giraffe-fight.webp" alt="Capture d'écran de Giraffe Fight" width="960" height="540" fetchpriority="high"></div>
+    <div class="game-side">
+      <div class="game-media"><video src="/videos/giraffe-fight.mp4" poster="/captures/giraffe-fight.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="Vidéo de gameplay de Giraffe Fight"></video></div>
+      
+    </div>
     <div class="game-info">
       <h1>Giraffe Fight</h1>
       <ul class="tags"><li>Combat</li><li>Arcade</li></ul>
@@ -123,5 +126,6 @@
   <span>VC Games · sélection mise à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
   <a href="/games/giraffe-fight/" hreflang="en" lang="en">English</a>
 </footer>
+<script src="/app.js" defer></script>
 </body>
 </html>

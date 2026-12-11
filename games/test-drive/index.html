@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://vc-games.vercel.app/games/test-drive/#game","name":"Test Drive","url":"https://vc-games.vercel.app/games/test-drive/","sameAs":"https://sael.net/test-drive/","description":"A 5 km time trial in a single-seater, against your ghost and an autopilot lap.","genre":["Racing"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en"],"image":"https://vc-games.vercel.app/captures/test-drive.webp","author":{"@type":"Person","name":"@ryansael","url":"https://x.com/ryansael"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VC Games","item":"https://vc-games.vercel.app/"},{"@type":"ListItem","position":2,"name":"Test Drive","item":"https://vc-games.vercel.app/games/test-drive/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://vc-games.vercel.app/games/test-drive/#game","name":"Test Drive","url":"https://vc-games.vercel.app/games/test-drive/","sameAs":"https://sael.net/test-drive/","description":"A 5 km time trial in a single-seater, against your ghost and an autopilot lap.","genre":["Racing"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en"],"image":"https://vc-games.vercel.app/captures/test-drive.webp","author":{"@type":"Person","name":"@ryansael","url":"https://x.com/ryansael"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"trailer":{"@type":"VideoObject","name":"Gameplay video of Test Drive","description":"A 5 km time trial in a single-seater, against your ghost and an autopilot lap.","contentUrl":"https://vc-games.vercel.app/videos/test-drive.mp4","thumbnailUrl":"https://vc-games.vercel.app/captures/test-drive.webp","uploadDate":"2026-12-11"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VC Games","item":"https://vc-games.vercel.app/"},{"@type":"ListItem","position":2,"name":"Test Drive","item":"https://vc-games.vercel.app/games/test-drive/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Games</a>
@@ -53,7 +53,10 @@
 <main id="main" class="wrap game">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All games</a><span aria-hidden="true">/</span><span aria-current="page">Test Drive</span></nav>
   <article class="game-main">
-    <div class="game-media"><img src="/captures/test-drive.webp" alt="Screenshot of Test Drive" width="960" height="540" fetchpriority="high"></div>
+    <div class="game-side">
+      <div class="game-media"><video src="/videos/test-drive.mp4" poster="/captures/test-drive.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="Gameplay video of Test Drive"></video></div>
+      
+    </div>
     <div class="game-info">
       <h1>Test Drive</h1>
       <ul class="tags"><li>Racing</li></ul>
@@ -123,5 +126,6 @@
   <span>VC Games · selection updated on <time datetime="2026-12-11">December 11, 2026</time></span>
   <a href="/fr/jeux/test-drive/" hreflang="fr" lang="fr">Français</a>
 </footer>
+<script src="/app.js" defer></script>
 </body>
 </html>

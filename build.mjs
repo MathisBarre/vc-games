@@ -21,6 +21,10 @@ const GAMES = sandbox.window.GAMES;
 const EN = readJson("data/en.json", {});
 const LANGS = readJson("data/languages.json", {});
 const ICONS = readJson("data/icons.json", {});
+// Vidéos : data/videos.json associe un id de jeu au post X de son créateur ({ "post": "https://x.com/…/status/…" }).
+// Un aperçu muet en boucle est pris dans videos/<id>.mp4 quand le fichier existe, la vidéo complète dans videos/<id>-full.mp4.
+const VIDEOS = readJson("data/videos.json", {});
+const hasFile = (file) => fs.existsSync(path.join(ROOT, file));
 
 // ---------- Vignettes : conversion WebP si possible ----------
 function thumbnail(id) {
@@ -84,6 +88,8 @@ const T = {
     home: "All games", facts: "About this game", fTech: "Technology", fCreator: "Creator", fLangs: "Languages", fRepo: "Source code", fAi: "AI", fGenres: "Genres",
     playNow: (name) => `Play ${name}`, similar: "More games like this", opens: "Opens the game on its creator's site, in a new tab.",
     and: " and ",
+    video: "Video", videoFrom: (who) => `The creator's own presentation${who ? `, posted by ${who}` : ""} on X.`,
+    videoLoad: "Show the video from X", videoNote: "Loads content from x.com.", videoLink: "Open the post on X", videoAlt: (name) => `Gameplay video of ${name}`,
   },
   fr: {
     lang: "fr", htmlLang: "fr", ogLocale: "fr_FR", dir: "fr/", brand: "VC Games",
@@ -120,6 +126,8 @@ const T = {
     home: "Tous les jeux", facts: "À propos de ce jeu", fTech: "Technologie", fCreator: "Création", fLangs: "Langues", fRepo: "Code source", fAi: "IA", fGenres: "Genres",
     playNow: (name) => `Jouer à ${name}`, similar: "D'autres jeux du même genre", opens: "Ouvre le jeu sur le site de son créateur, dans un nouvel onglet.",
     and: " et ",
+    video: "Vidéo", videoFrom: (who) => `La présentation du jeu par son créateur${who ? `, publiée par ${who}` : ""} sur X.`,
+    videoLoad: "Afficher la vidéo depuis X", videoNote: "Charge du contenu depuis x.com.", videoLink: "Ouvrir le post sur X", videoAlt: (name) => `Vidéo de gameplay de ${name}`,
   },
 };
 
@@ -142,6 +150,9 @@ function localize(game, locale) {
     ai: game.ai ? (locale === "en" ? aiEn(game.ai) : game.ai) : null,
     langs: Array.isArray(langs) ? langs : ["en"],
     img: thumbnail(game.id),
+    preview: hasFile(`videos/${game.id}.mp4`) ? `videos/${game.id}.mp4` : null,
+    full: hasFile(`videos/${game.id}-full.mp4`) ? `videos/${game.id}-full.mp4` : null,
+    post: (VIDEOS[game.id] && VIDEOS[game.id].post) || null,
   };
 }
 
@@ -160,7 +171,7 @@ function card(game, t, base, names, index) {
   const search = [game.name, game.desc, game.creator || "", game.tech, game.tags.map((x) => x.label).join(" ")].join(" ").toLowerCase();
   return `<li class="card" data-tags="${esc(game.tags.map((x) => x.key).join("|"))}" data-langs="${game.langs.join(" ")}" data-search="${esc(search)}">
   <article>
-    <a class="card-media" href="${gamePath(t, game.id)}" tabindex="-1" aria-hidden="true">${media}</a>
+    <a class="card-media" href="${gamePath(t, game.id)}" tabindex="-1" aria-hidden="true"${game.preview ? ` data-preview="/${game.preview}"` : ""}>${media}</a>
     <div class="card-body">
       <div class="card-title">
         <h3><a href="${gamePath(t, game.id)}">${esc(game.name)}</a></h3>
@@ -382,7 +393,13 @@ function gamePage(locale, raw) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { ...videoGame(g, t), ...(g.repo ? { isBasedOn: g.repo } : {}) },
+      {
+        ...videoGame(g, t),
+        ...(g.repo ? { isBasedOn: g.repo } : {}),
+        ...(g.full || g.preview
+          ? { trailer: { "@type": "VideoObject", name: t.videoAlt(g.name), description: g.desc, contentUrl: SITE + (g.full || g.preview), thumbnailUrl: g.img ? SITE + g.img : SITE + "og.png", uploadDate: UPDATED } }
+          : {}),
+      },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -404,7 +421,23 @@ ${header(t, meta, false)}
 <main id="main" class="wrap game">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/${t.dir}">${t.home}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(g.name)}</span></nav>
   <article class="game-main">
-    <div class="game-media">${g.img ? `<img src="/${g.img}" alt="${esc(t.thumbAlt(g.name))}" width="960" height="540" fetchpriority="high">` : `<span class="placeholder" aria-hidden="true">${esc(g.name.charAt(0))}</span>`}</div>
+    <div class="game-side">
+      <div class="game-media">${
+        g.full || g.preview
+          ? `<video src="/${g.full || g.preview}"${g.img ? ` poster="/${g.img}"` : ""} ${g.full ? "controls" : "autoplay loop"} muted playsinline preload="metadata" width="960" height="540" aria-label="${esc(t.videoAlt(g.name))}"></video>`
+          : g.img
+            ? `<img src="/${g.img}" alt="${esc(t.thumbAlt(g.name))}" width="960" height="540" fetchpriority="high">`
+            : `<span class="placeholder" aria-hidden="true">${esc(g.name.charAt(0))}</span>`
+      }</div>
+      ${g.post ? `<section class="game-video" aria-labelledby="video-title">
+        <h2 id="video-title">${t.video}</h2>
+        <p>${esc(t.videoFrom(g.creator && g.creator.startsWith("@") ? g.creator : ""))}</p>
+        <div class="x-embed" data-post="${esc(g.post)}" data-lang="${t.lang}">
+          <button type="button" class="x-load">${icon("play")}${t.videoLoad}</button>
+          <span class="x-note">${t.videoNote} <a href="${esc(g.post)}" target="_blank" rel="noopener">${t.videoLink}${icon("arrow-up-right", "ext")}</a></span>
+        </div>
+      </section>` : ""}
+    </div>
     <div class="game-info">
       <h1>${esc(g.name)}</h1>
       <ul class="tags">${g.tags.map((x) => `<li>${esc(x.label)}</li>`).join("")}</ul>
@@ -427,6 +460,7 @@ ${similar.map((x) => card(x, t, "/", names, 9)).join("\n")}
 </main>
 
 ${footer(t, other, meta)}
+<script src="/app.js" defer></script>
 </body>
 </html>
 `;
@@ -460,5 +494,6 @@ ${[entry(SITE, SITE + "fr/"), ...GAMES.map((g) => entry(gameUrl(T.en, g.id), gam
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 
 const noThumb = GAMES.filter((g) => !thumbnail(g.id)).map((g) => g.id);
+const withVideo = GAMES.filter((g) => hasFile(`videos/${g.id}.mp4`)).length;
 const noLang = GAMES.filter((g) => !LANGS[g.id]).map((g) => g.id);
-console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length}`);
+console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length} · aperçus vidéo : ${withVideo} · posts X : ${Object.keys(VIDEOS).length}`);

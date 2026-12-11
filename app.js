@@ -89,3 +89,82 @@
   readUrl();
   render();
 })();
+
+// Aperçus vidéo des fiches : lecture muette en boucle au survol (souris) ou quand la fiche
+// passe au centre de l'écran (tactile). La vidéo n'est téléchargée qu'à ce moment-là.
+(function () {
+  var medias = Array.prototype.slice.call(document.querySelectorAll(".card-media[data-preview]"));
+  if (!medias.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (reduce || saveData) return;
+
+  var current = null;
+
+  function start(media) {
+    if (current === media) return;
+    if (current) stop(current);
+    current = media;
+    var video = media.querySelector("video");
+    if (!video) {
+      video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.preload = "auto";
+      video.src = media.dataset.preview;
+      video.addEventListener("playing", function () { media.classList.add("is-playing"); });
+      media.appendChild(video);
+    }
+    var attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch(function () {});
+  }
+
+  function stop(media) {
+    var video = media.querySelector("video");
+    if (video) video.pause();
+    media.classList.remove("is-playing");
+    if (current === media) current = null;
+  }
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    medias.forEach(function (media) {
+      var card = media.closest(".card");
+      card.addEventListener("pointerenter", function () { start(media); });
+      card.addEventListener("pointerleave", function () { stop(media); });
+      card.addEventListener("focusin", function () { start(media); });
+      card.addEventListener("focusout", function () { stop(media); });
+    });
+  } else if ("IntersectionObserver" in window) {
+    // Bande horizontale au milieu de l'écran : une seule fiche à la fois s'y trouve.
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) start(entry.target);
+        else stop(entry.target);
+      });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    medias.forEach(function (media) { observer.observe(media); });
+  }
+})();
+
+// Vidéo du créateur sur la page d'un jeu : le lecteur de X n'est chargé qu'après un clic.
+(function () {
+  var box = document.querySelector(".x-embed");
+  if (!box) return;
+  box.querySelector(".x-load").addEventListener("click", function () {
+    var quote = document.createElement("blockquote");
+    quote.className = "twitter-tweet";
+    quote.setAttribute("data-media-max-width", "720");
+    quote.setAttribute("data-dnt", "true");
+    quote.setAttribute("data-lang", box.dataset.lang);
+    var link = document.createElement("a");
+    link.href = box.dataset.post.replace("https://x.com/", "https://twitter.com/");
+    quote.appendChild(link);
+    box.replaceChildren(quote);
+    var script = document.createElement("script");
+    script.src = "https://platform.twitter.com/widgets.js";
+    script.async = true;
+    document.body.appendChild(script);
+  });
+})();
