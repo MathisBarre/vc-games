@@ -3,4 +3,3 @@ maquette.png
 node_modules/
 .vercel
 captures/*.jpg
-/games.js

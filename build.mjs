@@ -217,8 +217,8 @@ function header(t, meta, isHome) {
   return `<a class="skip" href="#main">${t.navGames}</a>
 <header class="site-header wrap">
   <a class="brand" href="${home}" aria-label="${esc(t.brand)}">
-    <img src="/logo/manette.svg" alt="" width="57" height="36">
-    <span><b>VC</b> Games</span>
+    <img src="/logo/manette.svg" alt="" width="69" height="42">
+    <span>Games</span>
   </a>
   <nav aria-label="${esc(t.navLabel)}">
     <a href="${isHome ? "" : home}#selection"${isHome ? ' class="is-active"' : ""}>${t.navGames}</a>
