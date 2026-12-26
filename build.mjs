@@ -21,6 +21,9 @@ const GAMES = sandbox.window.GAMES;
 const EN = readJson("data/en.json", {});
 const LANGS = readJson("data/languages.json", {});
 const ICONS = readJson("data/icons.json", {});
+// Date d'ajout de chaque jeu (UTC). L'accueil affiche les plus récents d'abord ; à date égale, l'ordre de data/games.js est gardé.
+const ADDED = readJson("data/added.json", {});
+const NEWEST_FIRST = [...GAMES].sort((a, b) => (Date.parse(ADDED[b.id]) || 0) - (Date.parse(ADDED[a.id]) || 0));
 // Vidéos : data/videos.json associe un id de jeu au post X de son créateur ({ "post": "https://x.com/…/status/…" }).
 // Un aperçu muet en boucle est pris dans videos/<id>.mp4 quand le fichier existe, la vidéo complète dans videos/<id>-full.mp4.
 const VIDEOS = readJson("data/videos.json", {});
@@ -89,7 +92,7 @@ const T = {
     playNow: (name) => `Play ${name}`, similar: "More games like this", opens: "Opens the game on its creator's site, in a new tab.",
     and: " and ",
     video: "Video", videoFrom: (who) => `The creator's own presentation${who ? `, posted by ${who}` : ""} on X.`,
-    videoLoad: "Show the video from X", videoNote: "Loads content from x.com.", videoLink: "Open the post on X", videoAlt: (name) => `Gameplay video of ${name}`,
+    videoLoad: "Show the video from X", videoNote: `If you click, X receives your IP address, browser details and the page you are on, and may use cookies (<a href="https://x.com/privacy" target="_blank" rel="noopener">privacy</a>, <a href="https://help.x.com/en/rules-and-policies/x-cookies" target="_blank" rel="noopener">cookies</a>). Nothing is sent to X if you don't click.`, videoLink: "Open the post on X", videoAlt: (name) => `Gameplay video of ${name}`,
   },
   fr: {
     lang: "fr", htmlLang: "fr", ogLocale: "fr_FR", dir: "fr/", brand: "VC Games",
@@ -127,7 +130,7 @@ const T = {
     playNow: (name) => `Jouer à ${name}`, similar: "D'autres jeux du même genre", opens: "Ouvre le jeu sur le site de son créateur, dans un nouvel onglet.",
     and: " et ",
     video: "Vidéo", videoFrom: (who) => `La présentation du jeu par son créateur${who ? `, publiée par ${who}` : ""} sur X.`,
-    videoLoad: "Afficher la vidéo depuis X", videoNote: "Charge du contenu depuis x.com.", videoLink: "Ouvrir le post sur X", videoAlt: (name) => `Vidéo de gameplay de ${name}`,
+    videoLoad: "Afficher la vidéo depuis X", videoNote: `Si tu cliques, X reçoit ton adresse IP, des informations sur ton navigateur et la page consultée, et peut utiliser des cookies (<a href="https://x.com/privacy" target="_blank" rel="noopener">confidentialité</a>, <a href="https://help.x.com/en/rules-and-policies/x-cookies" target="_blank" rel="noopener">cookies</a>). Sans clic, rien n'est envoyé à X.`, videoLink: "Ouvrir le post sur X", videoAlt: (name) => `Vidéo de gameplay de ${name}`,
   },
 };
 
@@ -269,7 +272,7 @@ function page(locale) {
   const url = SITE + t.dir;
   const display = new Intl.DisplayNames([t.htmlLang], { type: "language" });
   const names = (code) => cap(display.of(code) || code);
-  const games = GAMES.map((g) => localize(g, locale));
+  const games = NEWEST_FIRST.map((g) => localize(g, locale));
 
   const tagCount = new Map();
   const langCount = new Map();
@@ -496,4 +499,5 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 const noThumb = GAMES.filter((g) => !thumbnail(g.id)).map((g) => g.id);
 const withVideo = GAMES.filter((g) => hasFile(`videos/${g.id}.mp4`)).length;
 const noLang = GAMES.filter((g) => !LANGS[g.id]).map((g) => g.id);
-console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length} · aperçus vidéo : ${withVideo} · posts X : ${Object.keys(VIDEOS).length}`);
+const noDate = GAMES.filter((g) => !Date.parse(ADDED[g.id])).map((g) => g.id);
+console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length} · sans date d'ajout : ${noDate.length} · aperçus vidéo : ${withVideo} · posts X : ${Object.keys(VIDEOS).length}`);
