@@ -1,7 +1,7 @@
 # VC Games
 
 A curated list of free games that run in the browser, in English (`/`) and French (`/fr/`).
-Live: https://vc-games.vercel.app/ (set the address in `data/site.json`)
+Live: https://vc-games.mathisbarre.com/ (set the address in `data/site.json`)
 
 ## Edit the list
 
