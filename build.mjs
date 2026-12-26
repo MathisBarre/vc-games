@@ -89,7 +89,7 @@ const T = {
     playNow: (name) => `Play ${name}`, similar: "More games like this", opens: "Opens the game on its creator's site, in a new tab.",
     and: " and ",
     video: "Video", videoFrom: (who) => `The creator's own presentation${who ? `, posted by ${who}` : ""} on X.`,
-    videoLoad: "Show the video from X", videoNote: "Loads content from x.com.", videoLink: "Open the post on X", videoAlt: (name) => `Gameplay video of ${name}`,
+    videoLoad: "Show the video from X", videoNote: `If you click, X receives your IP address, browser details and the page you are on, and may use cookies (<a href="https://x.com/privacy" target="_blank" rel="noopener">privacy</a>, <a href="https://help.x.com/en/rules-and-policies/x-cookies" target="_blank" rel="noopener">cookies</a>). Nothing is sent to X if you don't click.`, videoLink: "Open the post on X", videoAlt: (name) => `Gameplay video of ${name}`,
   },
   fr: {
     lang: "fr", htmlLang: "fr", ogLocale: "fr_FR", dir: "fr/", brand: "VC Games",
@@ -127,7 +127,7 @@ const T = {
     playNow: (name) => `Jouer à ${name}`, similar: "D'autres jeux du même genre", opens: "Ouvre le jeu sur le site de son créateur, dans un nouvel onglet.",
     and: " et ",
     video: "Vidéo", videoFrom: (who) => `La présentation du jeu par son créateur${who ? `, publiée par ${who}` : ""} sur X.`,
-    videoLoad: "Afficher la vidéo depuis X", videoNote: "Charge du contenu depuis x.com.", videoLink: "Ouvrir le post sur X", videoAlt: (name) => `Vidéo de gameplay de ${name}`,
+    videoLoad: "Afficher la vidéo depuis X", videoNote: `Si tu cliques, X reçoit ton adresse IP, des informations sur ton navigateur et la page consultée, et peut utiliser des cookies (<a href="https://x.com/privacy" target="_blank" rel="noopener">confidentialité</a>, <a href="https://help.x.com/en/rules-and-policies/x-cookies" target="_blank" rel="noopener">cookies</a>). Sans clic, rien n'est envoyé à X.`, videoLink: "Ouvrir le post sur X", videoAlt: (name) => `Vidéo de gameplay de ${name}`,
   },
 };
 
