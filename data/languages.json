@@ -63,5 +63,9 @@
  "glassjaw": ["en"],
  "meatsport": ["en", "es", "zh", "fr", "ko", "pt", "ja"],
  "kingbots": ["en", "es", "zh", "fr", "ko", "pt", "ja"],
- "crazy-clankers": ["en", "zh"]
+ "crazy-clankers": ["en", "zh"],
+ "slopwater": ["en"],
+ "ebb": ["en"],
+ "too-close": ["en"],
+ "aftershock": ["en"]
 }

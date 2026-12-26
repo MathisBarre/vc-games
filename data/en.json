@@ -63,5 +63,9 @@
   "glassjaw": { "desc": "Kickboxing with career, quick fight and training modes." },
   "meatsport": { "desc": "Graft legs, blades, jaws and eyes onto a ball of meat and watch it fight in the pit." },
   "kingbots": { "desc": "Turn your castle into a giant mech, stomp spiders and monsters, rebuild your kingdom." },
-  "crazy-clankers": { "desc": "A timed taxi game where you are an AI: keep your driver rating above 4." }
+  "crazy-clankers": { "desc": "A timed taxi game where you are an AI: keep your driver rating above 4." },
+  "slopwater": { "desc": "Pilot a tiny submarine through an alien ocean and follow the sonar to sunken ruins." },
+  "ebb": { "desc": "A little hero made of water turns into a puddle, ice or vapor to cross 34 levels." },
+  "too-close": { "desc": "Drive as close to the tornado as you can to score, without getting thrown or shoved in. Up to 32 trucks." },
+  "aftershock": { "desc": "A fully destructible city: chase your sister's radio signal through 64 missions, or tear everything down in free play." }
 }
