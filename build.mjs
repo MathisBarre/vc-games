@@ -21,6 +21,9 @@ const GAMES = sandbox.window.GAMES;
 const EN = readJson("data/en.json", {});
 const LANGS = readJson("data/languages.json", {});
 const ICONS = readJson("data/icons.json", {});
+// Date d'ajout de chaque jeu (UTC). L'accueil affiche les plus récents d'abord ; à date égale, l'ordre de data/games.js est gardé.
+const ADDED = readJson("data/added.json", {});
+const NEWEST_FIRST = [...GAMES].sort((a, b) => (Date.parse(ADDED[b.id]) || 0) - (Date.parse(ADDED[a.id]) || 0));
 // Vidéos : data/videos.json associe un id de jeu au post X de son créateur ({ "post": "https://x.com/…/status/…" }).
 // Un aperçu muet en boucle est pris dans videos/<id>.mp4 quand le fichier existe, la vidéo complète dans videos/<id>-full.mp4.
 const VIDEOS = readJson("data/videos.json", {});
@@ -269,7 +272,7 @@ function page(locale) {
   const url = SITE + t.dir;
   const display = new Intl.DisplayNames([t.htmlLang], { type: "language" });
   const names = (code) => cap(display.of(code) || code);
-  const games = GAMES.map((g) => localize(g, locale));
+  const games = NEWEST_FIRST.map((g) => localize(g, locale));
 
   const tagCount = new Map();
   const langCount = new Map();
@@ -496,4 +499,5 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 const noThumb = GAMES.filter((g) => !thumbnail(g.id)).map((g) => g.id);
 const withVideo = GAMES.filter((g) => hasFile(`videos/${g.id}.mp4`)).length;
 const noLang = GAMES.filter((g) => !LANGS[g.id]).map((g) => g.id);
-console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length} · aperçus vidéo : ${withVideo} · posts X : ${Object.keys(VIDEOS).length}`);
+const noDate = GAMES.filter((g) => !Date.parse(ADDED[g.id])).map((g) => g.id);
+console.log(`${GAMES.length} jeux · sans vignette : ${noThumb.length} · sans langue renseignée : ${noLang.length} · sans date d'ajout : ${noDate.length} · aperçus vidéo : ${withVideo} · posts X : ${Object.keys(VIDEOS).length}`);
