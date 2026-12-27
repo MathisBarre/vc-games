@@ -68,5 +68,7 @@
   "ebb": { "desc": "A little hero made of water turns into a puddle, ice or vapor to cross 34 levels." },
   "too-close": { "desc": "Drive as close to the tornado as you can to score, without getting thrown or shoved in. Up to 32 trucks." },
   "aftershock": { "desc": "A fully destructible city: chase your sister's radio signal through 64 missions, or tear everything down in free play." },
-  "breakline": { "desc": "First-person 5v5 paintball: one hit and you're out, and two points win the match. Needs WebGPU." }
+  "breakline": { "desc": "First-person 5v5 paintball: one hit and you're out, and two points win the match. Needs WebGPU." },
+  "tordam": { "desc": "A 3v3 shooter in an old town behind a dam: fly over the roofs and hold the central point, against bots or with friends. Desktop only." },
+  "downhill-sf": { "desc": "A skateboard run down San Francisco, from the rooftops to the bay, with jumps and tricks. Keyboard, desktop only." }
 }
