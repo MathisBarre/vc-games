@@ -70,5 +70,6 @@
   "aftershock": { "desc": "A fully destructible city: chase your sister's radio signal through 64 missions, or tear everything down in free play." },
   "breakline": { "desc": "First-person 5v5 paintball: one hit and you're out, and two points win the match. Needs WebGPU." },
   "tordam": { "desc": "A 3v3 shooter in an old town behind a dam: fly over the roofs and hold the central point, against bots or with friends. Desktop only." },
-  "downhill-sf": { "desc": "A skateboard run down San Francisco, from the rooftops to the bay, with jumps and tricks. Keyboard, desktop only." }
+  "downhill-sf": { "desc": "A skateboard run down San Francisco, from the rooftops to the bay, with jumps and tricks. Keyboard, desktop only." },
+  "no-fly-zone": { "desc": "FPV drone racing on 12 tracks, including the canals of Amsterdam, solo or with up to eight pilots. Freestyle flying and gamepad support." }
 }
